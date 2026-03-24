@@ -1,0 +1,57 @@
+[project]
+name = "omni-worldbench"
+version = "0.1.0"
+description = "Comprehensive interaction-centric evaluation benchmark for world models"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "pillow>=10.0",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "click>=8.0",
+    "scikit-image>=0.21",
+    "scenedetect[opencv]>=0.6",
+    "tqdm>=4.65",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0", "torchvision>=0.15"]
+clip = ["transformers>=4.35", "omni-worldbench[torch]"]
+extraction = [
+    "omni-worldbench[torch]",
+]
+vlm-openai = ["openai>=1.0"]
+vlm-anthropic = ["anthropic>=0.40"]
+all = [
+    "omni-worldbench[extraction,clip,vlm-openai,vlm-anthropic]",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+omni-worldbench = "omni_worldbench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omni_worldbench"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: requires GPU",
+    "api: requires VLM API key",
+    "slow: long-running tests",
+]

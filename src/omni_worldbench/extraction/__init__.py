@@ -1,0 +1,1 @@
+"""Structured information extraction pipeline."""

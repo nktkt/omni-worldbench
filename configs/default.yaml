@@ -1,0 +1,38 @@
+extraction:
+  device: cpu
+  dtype: float32
+  cache_dir: ~/.cache/omni_worldbench/extractions
+  optical_flow:
+    model: raft_large
+    num_iterations: 20
+  entity_tracking:
+    grounding_dino_model: IDEA-Research/grounding-dino-base
+    sam_model: facebook/sam2-hiera-large
+    box_threshold: 0.3
+    text_threshold: 0.25
+
+metrics:
+  dimensions:
+    - quality
+    - controllability
+    - interaction
+    - agentic
+  interstab_l:
+    min_gap: 8
+    flow_threshold: 0.5
+    clip_model: openai/clip-vit-large-patch14
+  interstab_n:
+    beta: 0.05
+
+vlm:
+  type: mock
+  model: gpt-4o
+  api_key_env: OPENAI_API_KEY
+  max_retries: 3
+  timeout: 60
+  temperature: 0.0
+
+output_dir: ./results
+num_workers: 4
+num_frames: 16
+batch_size: 8
